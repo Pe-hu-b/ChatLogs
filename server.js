@@ -8,9 +8,12 @@ app.get("/", (req, res) => {
 });
 
 app.post("/message", (req, res) => {
-    const { username, text } = req.body;
+    console.log("=== NEW REQUEST ===");
+    console.log("Body:", req.body);
 
-    console.log("Message received:");
+    const username = req.body.username;
+    const text = req.body.text;
+
     console.log(username + ": " + text);
 
     res.sendStatus(200);
