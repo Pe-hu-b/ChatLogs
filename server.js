@@ -22,6 +22,16 @@ app.get("/", (req, res) => {
 });
 
 // MAIN ENDPOINT
+app.get("/sendtest", (req, res) => {
+    console.log("=== TEST FROM BROWSER ===");
+
+    const username = "BROWSER";
+    const text = "HELLO_FROM_BROWSER";
+
+    console.log(username + ": " + text);
+
+    res.send("Test sent! Check logs.");
+});
 app.post("/message", (req, res) => {
     try {
         console.log("=== MESSAGE RECEIVED ===");
